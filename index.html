@@ -6,38 +6,48 @@
   <title>Smart Farming Dashboard</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
-
     .sensor-card {
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
-    transition: all 0.3s ease; /* animasi halus */
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* drop shadow */
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      border-left: 6px solid transparent; /* default left border */
     }
 
+    /* Hover efek */
     .sensor-card:hover {
-    transform: scale(1.05); /* membesar sedikit */
-    box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* shadow lebih tebal */
+      transform: translateY(-5px); /* sedikit naik */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
     }
+
+    /* Variasi warna khusus border kiri */
+    .border-left-primary { border-left-color: #0d6efd; }  /* biru */
+    .border-left-success { border-left-color: #198754; }  /* hijau */
+    .border-left-info { border-left-color: #0dcaf0; }     /* cyan */
+    .border-left-warning { border-left-color: #ffc107; }  /* kuning */
+    .border-left-danger { border-left-color: #dc3545; }   /* merah */
+
     .sensor-title {
       font-size: 0.9rem;
       font-weight: bold;
       color: #555;
       text-transform: uppercase;
     }
+
     .sensor-value {
       font-size: 1.5rem;
-      padding: 10px;
+      padding: 10px 0;
       font-weight: bold;
     }
   </style>
 </head>
 <body class="bg-light">
   <div class="container my-5">
-    <h3 class="mb-4 text-center">Smart Farming Dashboard</h3>
+    <h3 class="mb-4 text-center">Smart Farming</h3>
 
     <div class="row g-4">
       <div class="col-md-3 col-sm-6">
-        <div class="card sensor-card border-primary">
+        <div class="card sensor-card border-left-primary">
           <div class="card-body">
             <div class="sensor-title text-primary">Kelembaban (RH)</div>
             <div class="sensor-value text-primary">54 %</div>
@@ -46,7 +56,7 @@
       </div>
 
       <div class="col-md-3 col-sm-6">
-        <div class="card sensor-card border-success">
+        <div class="card sensor-card border-left-success">
           <div class="card-body">
             <div class="sensor-title text-success">TDS</div>
             <div class="sensor-value text-success">400 ppm</div>
@@ -54,22 +64,22 @@
         </div>
       </div>
 
-    <div class="col-md-3 col-sm-6">
-    <div class="card sensor-card border-info">
-        <div class="card-body">
-        <div class="sensor-title text-info">Kekeruhan (Turbid)</div>
-        <div class="d-flex align-items-center">
-            <div class="sensor-value text-info me-2">18 NTU</div>
-            <div class="progress flex-grow-1" style="height: 10px;">
-            <div class="progress-bar bg-info" style="width: 40%"></div>
+      <div class="col-md-3 col-sm-6">
+        <div class="card sensor-card border-left-info">
+          <div class="card-body">
+            <div class="sensor-title text-info">Kekeruhan (Turbid)</div>
+            <div class="d-flex align-items-center">
+              <div class="sensor-value text-info me-2">18 NTU</div>
+              <div class="progress flex-grow-1" style="height: 10px;">
+                <div class="progress-bar bg-info" style="width: 40%"></div>
+              </div>
             </div>
+          </div>
         </div>
-        </div>
-    </div>
-    </div>
+      </div>
 
       <div class="col-md-3 col-sm-6">
-        <div class="card sensor-card border-warning">
+        <div class="card sensor-card border-left-warning">
           <div class="card-body">
             <div class="sensor-title text-warning">Temperatur Air (WTEMP)</div>
             <div class="sensor-value text-warning">25 °C</div>
@@ -78,7 +88,7 @@
       </div>
 
       <div class="col-md-3 col-sm-6">
-        <div class="card sensor-card border-danger">
+        <div class="card sensor-card border-left-danger">
           <div class="card-body">
             <div class="sensor-title text-danger">Aliran Air (WFLOW)</div>
             <div class="sensor-value text-danger">34</div>
@@ -87,7 +97,7 @@
       </div>
 
       <div class="col-md-3 col-sm-6">
-        <div class="card sensor-card border-primary">
+        <div class="card sensor-card border-left-primary">
           <div class="card-body">
             <div class="sensor-title text-primary">Oksigen Terlarut</div>
             <div class="sensor-value text-primary">10 ppm</div>
@@ -97,7 +107,7 @@
 
       <!-- Intensitas Cahaya -->
       <div class="col-md-3 col-sm-6">
-        <div class="card sensor-card border-success">
+        <div class="card sensor-card border-left-success">
           <div class="card-body">
             <div class="sensor-title text-success">Intensitas Cahaya</div>
             <div class="sensor-value text-success">100 Lux</div>
@@ -106,24 +116,23 @@
       </div>
 
       <!-- Suhu Udara -->
-<div class="col-md-3 col-sm-6">
-  <div class="card sensor-card border-info">
-    <div class="card-body">
-      <div class="sensor-title text-info">Temperatur Udara</div>
-      <div class="d-flex align-items-center">
-        <div class="sensor-value text-info me-2">34 °C</div>
-        <div class="progress flex-grow-1" style="height: 10px;">
-          <div class="progress-bar bg-info" style="width: 60%"></div>
+      <div class="col-md-3 col-sm-6">
+        <div class="card sensor-card border-left-info">
+          <div class="card-body">
+            <div class="sensor-title text-info">Temperatur Udara</div>
+            <div class="d-flex align-items-center">
+              <div class="sensor-value text-info me-2">34 °C</div>
+              <div class="progress flex-grow-1" style="height: 10px;">
+                <div class="progress-bar bg-info" style="width: 60%"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</div>
-
 
       <!-- EC -->
       <div class="col-md-3 col-sm-6">
-        <div class="card sensor-card border-warning">
+        <div class="card sensor-card border-left-warning">
           <div class="card-body">
             <div class="sensor-title text-warning">EC</div>
             <div class="sensor-value text-warning">2</div>
@@ -133,13 +142,14 @@
 
       <!-- PH -->
       <div class="col-md-3 col-sm-6">
-        <div class="card sensor-card border-danger">
+        <div class="card sensor-card border-left-danger">
           <div class="card-body">
             <div class="sensor-title text-danger">PH</div>
             <div class="sensor-value text-danger">7.1</div>
           </div>
         </div>
       </div>
+
     </div>
   </div>
 
